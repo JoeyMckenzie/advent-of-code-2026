@@ -8,7 +8,6 @@ php-version = "8.6"
 [source]
 paths = ["src", "tests", "bin"]
 includes = ["vendor"]
-excludes = ["inputs/**"]
 
 [source.glob]
 literal-separator = true
@@ -150,8 +149,9 @@ must-be-named = "Day*"
 must-be-final = true
 must-be-readonly = true
 must-implement = "AdventOfCode\\Solution"
-only-public-methods = ["partOne", "partTwo"]
-reason = "Each day is a final readonly DayNN class implementing Solution, exposing only partOne and partTwo."
+must-use-trait = "AdventOfCode\\LoadsInput"
+only-public-methods = ["input", "partOne", "partTwo"]
+reason = "Each day is a final readonly DayNN class implementing Solution via LoadsInput, exposing only input, partOne, and partTwo."
 
 [[guard.structural.rules]]
 on = "AdventOfCode\\Tests\\**"

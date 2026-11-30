@@ -12,10 +12,12 @@ This opens a shell with PHP 8.6 and Composer, and installs dependencies on first
 
 ## Adding a day
 
-1. Create `src/DayNN/DayNN.php`: a `final readonly class DayNN implements Solution` with only `partOne` and `partTwo` public.
+1. Create `src/DayNN/DayNN.php`: a `final readonly class DayNN implements Solution` that does `use LoadsInput;`, with only `partOne` and `partTwo` public.
 2. Add tests in `tests/DayNN/DayNNTest.php`.
 3. Register the class in the `match` in `bin/aoc.php`.
-4. Save your puzzle input to `inputs/dayNN.txt` (git-ignored).
+4. Save your puzzle input as `src/DayNN/input.txt` (git-ignored).
+
+`LoadsInput` reads that file and gives each day parsing helpers: `self::lines()`, `self::blocks()` (blank-line separated sections), `self::grid()`, and `self::integers()`.
 
 `src/Day00` is a worked example.
 
@@ -23,7 +25,7 @@ This opens a shell with PHP 8.6 and Composer, and installs dependencies on first
 
 | Command | What it does |
 | --- | --- |
-| `composer aoc -- 1` | Run day 1 against `inputs/day01.txt` |
+| `composer aoc -- 1` | Run day 1 against `src/Day01/input.txt` |
 | `composer fmt` | Format the code |
 | `composer lint` / `composer lint:fix` | Lint, optionally applying auto-fixes |
 | `composer analyze` | Static analysis |

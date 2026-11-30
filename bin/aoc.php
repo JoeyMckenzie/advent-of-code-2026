@@ -7,7 +7,6 @@ use AdventOfCode\Day00\Day00;
 require __DIR__ . '/../vendor/autoload.php';
 
 $day = (int) ($argv[1] ?? 0);
-$inputPath = sprintf('%s/inputs/day%02d.txt', dirname(__DIR__), $day);
 
 // Register each new day here.
 $solution = match ($day) {
@@ -20,10 +19,10 @@ if ($solution === null) {
     exit(1);
 }
 
-$inputExists = is_file($inputPath);
-$input = $inputExists ? file_get_contents($inputPath) : false;
-if ($input === false) {
-    fwrite(STDERR, "Missing puzzle input at {$inputPath}.\n");
+try {
+    $input = $solution->input();
+} catch (RuntimeException $exception) {
+    fwrite(STDERR, "{$exception->getMessage()}\n");
     exit(1);
 }
 

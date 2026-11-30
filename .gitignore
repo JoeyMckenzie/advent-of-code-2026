@@ -1,8 +1,7 @@
 /vendor/
 /.phpunit.cache/
 # Puzzle inputs are personal; Advent of Code asks that they not be shared.
-/inputs/*
-!/inputs/.gitkeep
+/src/Day*/input.txt
 /.amp/portals/*
 
 # Devenv

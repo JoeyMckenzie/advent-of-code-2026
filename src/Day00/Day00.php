@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AdventOfCode\Day00;
 
+use AdventOfCode\LoadsInput;
 use AdventOfCode\Solution;
 use Override;
 
@@ -15,6 +16,8 @@ use function trim;
  */
 final readonly class Day00 implements Solution
 {
+    use LoadsInput;
+
     /**
      * Returns the floor Santa ends up on.
      */
