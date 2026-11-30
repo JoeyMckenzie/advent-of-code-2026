@@ -1,0 +1,162 @@
+#:schema vendor/carthage-software/mago/schema.json
+# Mago configuration, tuned for maximum strictness.
+# Docs: https://mago.carthage.software/1.62.0/en/guide/configuration
+
+version = "1.62"
+php-version = "8.6"
+
+[source]
+paths = ["src", "tests", "bin"]
+includes = ["vendor"]
+excludes = ["inputs/**"]
+
+[source.glob]
+literal-separator = true
+
+[parser]
+enable-short-tags = false
+
+# ---------------------------------------------------------------------------
+# Formatter: PER-CS defaults, enforced in CI with `mago format --check`.
+# ---------------------------------------------------------------------------
+[formatter]
+print-width = 120
+
+# ---------------------------------------------------------------------------
+# Linter: every rule on, and every severity (down to "note") fails the run.
+# ---------------------------------------------------------------------------
+[linter]
+integrations = ["phpunit"]
+minimum-fail-level = "note"
+
+[linter.rules]
+# Rules that ship disabled by default, turned on.
+ambiguous-constant-access = { enabled = true }
+ambiguous-function-call = { enabled = true }
+method-name = { enabled = true, camel = true }
+property-name = { enabled = true, camel = true }
+variable-name = { enabled = true, camel = true, either = false }
+no-redundant-else = { enabled = true }
+no-redundant-variable = { enabled = true }
+no-dead-store = { enabled = true }
+no-unused-static = { enabled = true }
+no-unused-global = { enabled = true }
+no-unused-closure-capture = { enabled = true }
+redundant-static = { enabled = true }
+no-negated-ternary = { enabled = true }
+no-is-null = { enabled = true }
+no-iterator-to-array-in-foreach = { enabled = true }
+no-assign-in-argument = { enabled = true }
+no-fully-qualified-global-class-like = { enabled = true }
+no-fully-qualified-global-constant = { enabled = true }
+no-fully-qualified-global-function = { enabled = true }
+prefer-early-return = { enabled = true }
+prefer-test-attribute = { enabled = true }
+prefer-array-spread = { enabled = true }
+prefer-explode-over-preg-split = { enabled = true }
+prefer-datetimeimmutable-create-from-timestamp = { enabled = true }
+prefer-self = { enabled = true }
+prefer-self-return-type = { enabled = true }
+no-array-accumulation-in-loop = { enabled = true }
+no-parameter-shadowing = { enabled = true }
+no-inline = { enabled = true }
+no-side-effects-with-declarations = { enabled = true }
+require-namespace = { enabled = true }
+sorted-integer-keys = { enabled = true }
+string-style = { enabled = true, style = "interpolation" }
+yoda-conditions = { enabled = true, mode = "deny" }
+no-literal-namespace-string = { enabled = true }
+no-short-bool-cast = { enabled = true }
+no-alternative-syntax = { enabled = true }
+switch-continue-to-break = { enabled = true }
+no-null-property-init = { enabled = true }
+missing-docs = { enabled = true, classes = true, interfaces = true, traits = true, enums = true }
+
+# Default-on rules that are tunable, made stricter.
+strict-types = { level = "error", allow-disabling = false }
+cyclomatic-complexity = { threshold = 10 }
+excessive-nesting = { threshold = 4 }
+excessive-parameter-list = { threshold = 4 }
+
+# Test classes are final, so `static::` would trip redundant-static; assert with `self::`.
+assertion-style = { style = "self" }
+
+# Not enabled: nonce-verification, prepared-sql, validated-sanitized-input (WordPress),
+# no-service-state-mutation and prefer-pre-increment (framework integrations), and
+# disallowed-type-instantiation (needs an explicit deny-list to do anything).
+
+# ---------------------------------------------------------------------------
+# Analyzer: the documented "maximum strictness" profile, plus extras.
+# ---------------------------------------------------------------------------
+[analyzer]
+minimum-fail-level = "note"
+find-unused-expressions = true
+find-unused-definitions = true
+find-overly-wide-return-types = true
+find-overly-wide-throw-types = true
+find-unused-parameters = true
+analyze-dead-code = true
+check-throws = true
+check-dead-catch = true
+check-throw-type-covariance = true
+check-missing-override = true
+check-missing-type-hints = true
+check-closure-missing-type-hints = true
+check-arrow-function-missing-type-hints = true
+check-property-initialization = true
+check-use-statements = true
+check-name-casing = true
+check-experimental = true
+enforce-class-finality = true
+require-api-or-internal = true
+strict-list-index-checks = true
+strict-array-index-existence = true
+no-boolean-literal-comparison = true
+trust-existence-checks = false
+allow-side-effects-in-conditions = false
+register-super-globals = false
+# PHPUnit signals a failed assertion by throwing; don't demand `@throws` on every test.
+unchecked-exceptions = ["PHPUnit\\Framework\\AssertionFailedError"]
+
+# ---------------------------------------------------------------------------
+# Guard: architecture rules for the solutions.
+# ---------------------------------------------------------------------------
+[guard]
+minimum-fail-level = "note"
+
+[guard.perimeter]
+layering = ["AdventOfCode\\", "AdventOfCode\\Tests\\"]
+layering-reason = "Solutions never depend on tests."
+
+[[guard.perimeter.rules]]
+namespace = "AdventOfCode\\"
+permit = ["@native", "@self"]
+reason = "Solutions use only PHP itself and this project. No third-party packages."
+
+[[guard.perimeter.rules]]
+namespace = "@global"
+permit = ["@native", "AdventOfCode\\**"]
+reason = "The bin/ runner may only reach PHP itself and the solutions."
+
+[[guard.perimeter.rules]]
+namespace = "AdventOfCode\\Tests\\"
+permit = ["@native", "@self", "PHPUnit\\**"]
+reason = "Tests may use PHPUnit on top of the solutions."
+
+[[guard.structural.rules]]
+on = "AdventOfCode\\Day*\\**"
+target = "class"
+must-be-named = "Day*"
+must-be-final = true
+must-be-readonly = true
+must-implement = "AdventOfCode\\Solution"
+only-public-methods = ["partOne", "partTwo"]
+reason = "Each day is a final readonly DayNN class implementing Solution, exposing only partOne and partTwo."
+
+[[guard.structural.rules]]
+on = "AdventOfCode\\Tests\\**"
+target = "class"
+must-be-named = "*Test"
+must-be-final = true
+must-extend = "PHPUnit\\Framework\\TestCase"
+reason = "Test classes are final PHPUnit TestCases named *Test."

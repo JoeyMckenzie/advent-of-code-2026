@@ -1,0 +1,46 @@
+{
+    "name": "joeymckenzie/advent-of-code-2026",
+    "description": "Advent of Code 2026 solutions in PHP, held to strict standards by mago.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.6"
+    },
+    "require-dev": {
+        "carthage-software/mago": "^1.62.0",
+        "phpunit/phpunit": "^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "AdventOfCode\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AdventOfCode\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "carthage-software/mago": true
+        }
+    },
+    "scripts": {
+        "aoc": "@php bin/aoc.php",
+        "fmt": "mago format",
+        "fmt:check": "mago format --check",
+        "lint": "mago lint",
+        "lint:fix": "mago lint --fix",
+        "analyze": "mago analyze",
+        "guard": "mago guard",
+        "test": "phpunit",
+        "check": [
+            "@fmt:check",
+            "@lint",
+            "@analyze",
+            "@guard",
+            "@test"
+        ]
+    }
+}
