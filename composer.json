@@ -4,7 +4,8 @@
     "type": "project",
     "license": "MIT",
     "require": {
-        "php": "^8.6"
+        "php": "^8.6",
+        "php-standard-library/php-standard-library": "^6.4"
     },
     "require-dev": {
         "carthage-software/mago": "^1.62.0",

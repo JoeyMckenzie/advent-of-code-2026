@@ -1,9 +1,11 @@
-{ pkgs, inputs, ... }:
+{ pkgs, lib, inputs, ... }:
 
 {
   languages.php = {
     enable = true;
     package = inputs.phps.packages.${pkgs.stdenv.system}.php86.buildEnv {
+      # PSL (php-standard-library) requires bcmath and intl on top of the defaults.
+      extensions = { all, enabled }: lib.unique (enabled ++ (with all; [ bcmath intl ]));
       extraConfig = ''
         memory_limit = -1
       '';

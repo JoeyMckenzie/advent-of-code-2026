@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 
 step() { printf '\n==> %s\n' "$1"; }
 
-php_packages=(php8.6-cli php8.6-mbstring php8.6-xml php8.6-curl php8.6-zip unzip)
+php_packages=(php8.6-cli php8.6-mbstring php8.6-xml php8.6-curl php8.6-zip php8.6-bcmath php8.6-intl unzip)
 
 step "PHP 8.6"
 if ! dpkg -s "${php_packages[@]}" >/dev/null 2>&1; then

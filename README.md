@@ -1,6 +1,6 @@
 # Advent of Code 2026
 
-Solutions in PHP 8.6, held to the strictest settings of [mago](https://mago.carthage.software/1.62.0/en/guide/getting-started/) (formatter, linter, analyzer, and guard).
+Solutions in PHP 8.6 using [PSL](https://php-standard-library.dev), held to the strictest settings of [mago](https://mago.carthage.software/1.62.0/en/guide/getting-started/) (formatter, linter, analyzer, and guard).
 
 ## Setup
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace AdventOfCode;
 
-use RuntimeException;
+use Psl\Exception\ExceptionInterface;
 
 /**
  * A single day's puzzle, with one method per part.
@@ -18,7 +18,7 @@ interface Solution
     /**
      * Reads this day's puzzle input.
      *
-     * @throws RuntimeException When the input file is missing or unreadable.
+     * @throws ExceptionInterface When the input file is missing or unreadable.
      */
     public function input(): string;
 

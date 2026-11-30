@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use AdventOfCode\Day00\Day00;
+use Psl\Exception\ExceptionInterface;
+use Psl\IO;
 
 require __DIR__ . '/../vendor/autoload.php';
 
@@ -15,17 +17,17 @@ $solution = match ($day) {
 };
 
 if ($solution === null) {
-    fwrite(STDERR, "No solution registered for day {$day}.\n");
+    IO\write_error_line('No solution registered for day %d.', $day);
     exit(1);
 }
 
 try {
     $input = $solution->input();
-} catch (RuntimeException $exception) {
-    fwrite(STDERR, "{$exception->getMessage()}\n");
+} catch (ExceptionInterface $exception) {
+    IO\write_error_line($exception->getMessage());
     exit(1);
 }
 
-echo "Day {$day}\n";
-echo "  Part one: {$solution->partOne($input)}\n";
-echo "  Part two: {$solution->partTwo($input)}\n";
+IO\write_line('Day %d', $day);
+IO\write_line('  Part one: %s', $solution->partOne($input));
+IO\write_line('  Part two: %s', $solution->partTwo($input));

@@ -8,8 +8,8 @@ use AdventOfCode\LoadsInput;
 use AdventOfCode\Solution;
 use Override;
 
-use function str_split;
-use function trim;
+use function Psl\Str\Byte\chunk;
+use function Psl\Str\Byte\trim;
 
 /**
  * Sample solution (AoC 2015, day 1) showing the conventions every day follows.
@@ -26,7 +26,7 @@ final readonly class Day00 implements Solution
     {
         $floor = 0;
 
-        foreach (str_split(trim($input)) as $instruction) {
+        foreach (chunk(trim($input)) as $instruction) {
             $floor += $instruction === '(' ? 1 : -1;
         }
 
@@ -41,7 +41,7 @@ final readonly class Day00 implements Solution
     {
         $floor = 0;
 
-        foreach (str_split(trim($input)) as $index => $instruction) {
+        foreach (chunk(trim($input)) as $index => $instruction) {
             $floor += $instruction === '(' ? 1 : -1;
 
             if ($floor < 0) {

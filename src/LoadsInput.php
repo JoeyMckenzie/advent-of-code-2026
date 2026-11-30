@@ -5,25 +5,31 @@ declare(strict_types=1);
 namespace AdventOfCode;
 
 use Override;
-use RuntimeException;
+use Psl\Exception\ExceptionInterface;
+use Psl\Regex\Exception\ExceptionInterface as RegexException;
 
-use function array_map;
-use function dirname;
-use function explode;
-use function file_get_contents;
-use function is_file;
-use function preg_match_all;
-use function rtrim;
-use function str_replace;
-use function strlen;
-use function substr;
-use function trim;
+use function Psl\File\read;
+use function Psl\invariant;
+use function Psl\invariant_violation;
+use function Psl\Regex\every_match;
+use function Psl\Str\Byte\before_last;
+use function Psl\Str\Byte\chunk;
+use function Psl\Str\Byte\replace;
+use function Psl\Str\Byte\split;
+use function Psl\Str\Byte\strip_prefix;
+use function Psl\Str\Byte\trim;
+use function Psl\Str\Byte\trim_right;
+use function Psl\Type\int;
+use function Psl\Type\shape;
+use function Psl\Vec\map;
 
 /**
  * Loads a day's puzzle input and provides helpers for parsing it.
  *
  * The input lives next to the solution class as `input.txt`, following the PSR-4 layout:
  * `AdventOfCode\Day01\Day01` reads `src/Day01/input.txt`.
+ *
+ * Parsing uses PSL's byte-oriented string functions, since puzzle inputs are plain ASCII.
  *
  * @api
  *
@@ -34,22 +40,16 @@ trait LoadsInput
     /**
      * Reads this day's puzzle input from the `input.txt` beside the solution class.
      *
-     * @throws RuntimeException When the input file is missing or unreadable.
+     * @throws ExceptionInterface When the input file is missing or unreadable.
      */
     #[Override]
     public function input(): string
     {
-        $relativeClass = substr(static::class, offset: strlen('AdventOfCode\\'));
-        $directory = dirname(str_replace(search: '\\', replace: '/', subject: $relativeClass));
-        $path = __DIR__ . "/{$directory}/input.txt";
+        $namespace = before_last(strip_prefix(static::class, prefix: 'AdventOfCode\\'), needle: '\\');
+        invariant($namespace !== null, message: 'Solutions must live in a namespace below AdventOfCode.');
+        $directory = replace($namespace, needle: '\\', replacement: '/');
 
-        $exists = is_file($path);
-        $contents = $exists ? file_get_contents($path) : false;
-        if ($contents === false) {
-            throw new RuntimeException("Missing puzzle input at {$path}.");
-        }
-
-        return $contents;
+        return read(__DIR__ . "/{$directory}/input.txt");
     }
 
     /**
@@ -59,9 +59,9 @@ trait LoadsInput
      */
     protected static function lines(string $input): array
     {
-        $normalized = rtrim(str_replace(search: "\r\n", replace: "\n", subject: $input), characters: "\n");
+        $normalized = trim_right(replace($input, needle: "\r\n", replacement: "\n"), charMask: "\n");
 
-        return $normalized === '' ? [] : explode("\n", $normalized);
+        return $normalized === '' ? [] : split($normalized, delimiter: "\n");
     }
 
     /**
@@ -71,9 +71,9 @@ trait LoadsInput
      */
     protected static function blocks(string $input): array
     {
-        $normalized = trim(str_replace(search: "\r\n", replace: "\n", subject: $input), characters: "\n");
+        $normalized = trim(replace($input, needle: "\r\n", replacement: "\n"), charMask: "\n");
 
-        return $normalized === '' ? [] : explode("\n\n", $normalized);
+        return $normalized === '' ? [] : split($normalized, delimiter: "\n\n");
     }
 
     /**
@@ -83,7 +83,7 @@ trait LoadsInput
      */
     protected static function grid(string $input): array
     {
-        return array_map(str_split(...), self::lines($input));
+        return map(self::lines($input), chunk(...));
     }
 
     /**
@@ -93,9 +93,16 @@ trait LoadsInput
      */
     protected static function integers(string $input): array
     {
-        $matches = [];
-        preg_match_all('/-?\d+/', $input, $matches);
+        try {
+            $matches = every_match($input, pattern: '/-?\d+/', captureGroups: shape([0 => int()])) ?? [];
+        } catch (RegexException $exception) {
+            invariant_violation('Could not extract integers: %s', $exception->getMessage());
+        }
 
-        return array_map(intval(...), $matches[0] ?? []);
+        return map(
+            $matches,
+            /** @param array{0: int} $match */
+            static fn(array $match): int => $match[0],
+        );
     }
 }

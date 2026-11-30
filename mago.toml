@@ -25,7 +25,7 @@ print-width = 120
 # Linter: every rule on, and every severity (down to "note") fails the run.
 # ---------------------------------------------------------------------------
 [linter]
-integrations = ["phpunit"]
+integrations = ["phpunit", "psl"]
 minimum-fail-level = "note"
 
 [linter.rules]
@@ -89,6 +89,7 @@ assertion-style = { style = "self" }
 # ---------------------------------------------------------------------------
 [analyzer]
 minimum-fail-level = "note"
+plugins = ["psl"]
 find-unused-expressions = true
 find-unused-definitions = true
 find-overly-wide-return-types = true
@@ -114,8 +115,12 @@ no-boolean-literal-comparison = true
 trust-existence-checks = false
 allow-side-effects-in-conditions = false
 register-super-globals = false
-# PHPUnit signals a failed assertion by throwing; don't demand `@throws` on every test.
-unchecked-exceptions = ["PHPUnit\\Framework\\AssertionFailedError"]
+# Exceptions that signal bugs rather than recoverable errors, so they need no `@throws`:
+# PHPUnit's failed assertions, and PSL's invariant() / invariant_violation().
+unchecked-exceptions = [
+    "PHPUnit\\Framework\\AssertionFailedError",
+    "Psl\\Exception\\InvariantViolationException",
+]
 
 # ---------------------------------------------------------------------------
 # Guard: architecture rules for the solutions.
@@ -129,18 +134,18 @@ layering-reason = "Solutions never depend on tests."
 
 [[guard.perimeter.rules]]
 namespace = "AdventOfCode\\"
-permit = ["@native", "@self"]
-reason = "Solutions use only PHP itself and this project. No third-party packages."
+permit = ["@native", "@self", "Psl\\**"]
+reason = "Solutions use only PHP itself, PSL, and this project."
 
 [[guard.perimeter.rules]]
 namespace = "@global"
-permit = ["@native", "AdventOfCode\\**"]
-reason = "The bin/ runner may only reach PHP itself and the solutions."
+permit = ["@native", "Psl\\**", "AdventOfCode\\**"]
+reason = "The bin/ runner may only reach PHP itself, PSL, and the solutions."
 
 [[guard.perimeter.rules]]
 namespace = "AdventOfCode\\Tests\\"
-permit = ["@native", "@self", "PHPUnit\\**"]
-reason = "Tests may use PHPUnit on top of the solutions."
+permit = ["@native", "@self", "Psl\\**", "PHPUnit\\**"]
+reason = "Tests may use PHPUnit on top of what solutions may use."
 
 [[guard.structural.rules]]
 on = "AdventOfCode\\Day*\\**"
