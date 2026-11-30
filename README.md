@@ -5,8 +5,10 @@ Solutions in PHP 8.6, held to the strictest settings of [mago](https://mago.cart
 ## Setup
 
 ```sh
-composer install
+devenv shell
 ```
+
+This opens a shell with PHP 8.6 and Composer, and installs dependencies on first entry. Without devenv, install PHP 8.6 and Composer yourself and run `composer install`.
 
 ## Adding a day
 
