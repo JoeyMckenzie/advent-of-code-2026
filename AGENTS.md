@@ -11,7 +11,7 @@ This repo is a learning exercise in strict PHP with mago. Keep the strictness: f
 
 ## Layout and conventions
 
-- Each day is `src/DayNN/DayNN.php`: a `final readonly class DayNN implements AdventOfCode\Solution` that uses the `AdventOfCode\LoadsInput` trait, with only `partOne` and `partTwo` public (both `#[Override]`). Parse with the trait's helpers (`lines`, `blocks`, `grid`, `integers`) and add new shared parsing helpers to the trait. Helpers are private methods or classes in the same `AdventOfCode\DayNN` namespace. `src/Day00` is the reference example.
+- Each day is `src/DayNN/DayNN.php`: a `final readonly class DayNN implements AdventOfCode\Solution` that uses the `AdventOfCode\LoadsInput` trait, with only `partOne` and `partTwo` public (both `#[Override]`). Parse with the trait's helpers (`lines`, `blocks`, `grid`, `integers`) and add new shared parsing helpers to the trait. Helpers are private methods or classes in the same `AdventOfCode\DayNN` namespace. `src/Day01` is the reference example.
 - Register each day in the `match` in `bin/aoc.php`.
 - Tests go in `tests/DayNN/DayNNTest.php`: a `final` `TestCase` using `#[Test]` attributes and `self::assert*`, with the puzzle's examples as cases.
 - `src/` may use only PHP built-ins, [PSL](https://php-standard-library.dev/llms.txt) (`Psl\`), and this project; tests may add PHPUnit. The guard enforces this.

@@ -19,7 +19,7 @@ This opens a shell with PHP 8.6 and Composer, and installs dependencies on first
 
 `LoadsInput` reads that file and gives each day parsing helpers: `self::lines()`, `self::blocks()` (blank-line separated sections), `self::grid()`, and `self::integers()`.
 
-`src/Day00` is a worked example.
+`src/Day01` is a worked example.
 
 ## Commands
 
