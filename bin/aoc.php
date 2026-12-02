@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use AdventOfCode\Day01\Day01;
+use AdventOfCode\Day02\Day02;
 use Psl\Exception\ExceptionInterface;
 use Psl\IO;
 
@@ -13,6 +14,7 @@ $day = (int) ($argv[1] ?? 0);
 // Register each new day here.
 $solution = match ($day) {
     1 => new Day01(),
+    2 => new Day02(),
     default => null,
 };
 
